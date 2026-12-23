@@ -1,0 +1,11 @@
+{
+	"key.category.cinematics.cinematics": "Cinematics",
+	"key.cinematics.skip": "Skip Cinematic (Hold)",
+	"key.cinematics.settings": "Cinematics Settings",
+	"cinematics.skip": "Hold %s to skip",
+	"cinematics.settings": "Cinematics Settings",
+	"cinematics.settings.shake": "Camera Shake: %s%%",
+	"cinematics.settings.zoom": "Zoom: %s%%",
+	"cinematics.settings.camera": "Allow Camera Takeover",
+	"cinematics.settings.alt_icon": "Alternate Skip Icon"
+}

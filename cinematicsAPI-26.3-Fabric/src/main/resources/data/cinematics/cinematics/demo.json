@@ -1,0 +1,10 @@
+{
+	"skippable": true,
+	"timeline": [
+		{ "effect": "orbit", "target": "source", "distance": 6, "speed": 40, "hold": "4s" },
+		{ "effect": "focus", "target": "source", "ease_in": 10, "hold": 60, "ease_out": 20 },
+		{ "with": true, "effect": "zoom", "amount": 2, "ease_in": 60, "hold": 5, "ease_out": 10 },
+		{ "with": true, "delay": 65, "effect": "shake", "strength": 1.5, "ease_out": 25 },
+		{ "with": true, "delay": 65, "effect": "roll", "degrees": 6, "ease_in": 3, "hold": 0, "ease_out": 20 }
+	]
+}

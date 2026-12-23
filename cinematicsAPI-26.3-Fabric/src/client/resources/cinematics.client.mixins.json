@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.ashalex.cinematics.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CameraMixin",
+		"GameRendererMixin",
+		"HudMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

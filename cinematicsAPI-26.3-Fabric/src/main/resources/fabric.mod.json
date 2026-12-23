@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "cinematics",
+	"version": "${version}",
+	"name": "Cinematics API",
+	"description": "Easy camera moves for any mod, datapack or command. Works for players without the mod too.",
+	"authors": ["AshAlex"],
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.ashalex.cinematics.CinematicsMod"],
+		"client": ["com.ashalex.cinematics.client.CinematicsClient"]
+	},
+	"mixins": [
+		{
+			"config": "cinematics.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.164.0"
+	}
+}
