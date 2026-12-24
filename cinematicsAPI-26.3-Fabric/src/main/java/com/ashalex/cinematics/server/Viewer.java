@@ -9,6 +9,7 @@ final class Viewer {
     final ServerLevel level;
     final boolean hasMod;
     boolean skipped;
+    boolean hinted;
     int sneakTicks;
 
     Viewer(ServerPlayer player, boolean hasMod) {

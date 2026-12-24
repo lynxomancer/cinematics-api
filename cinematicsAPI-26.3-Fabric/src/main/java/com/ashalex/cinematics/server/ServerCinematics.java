@@ -28,6 +28,7 @@ public final class ServerCinematics {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             ACTIVE.clear();
             VanillaCameras.clear();
+            VanillaDialogues.clear();
         });
         ServerPlayNetworking.registerGlobalReceiver(SkipPayload.TYPE, (payload, context) -> {
             for (ServerSession session : List.copyOf(ACTIVE)) {
@@ -56,6 +57,7 @@ public final class ServerCinematics {
         Map<ServerPlayer, List<ActiveEffect>> vanilla = new HashMap<>();
         for (ServerSession session : ACTIVE) session.collectVanilla(vanilla);
         VanillaCameras.update(vanilla);
+        VanillaDialogues.update(vanilla);
     }
 
     public static List<CinematicHandle> activeFor(ServerPlayer player) {

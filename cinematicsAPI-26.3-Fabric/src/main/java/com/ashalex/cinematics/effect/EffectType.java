@@ -29,6 +29,9 @@ public record EffectType<E extends Effect>(Identifier id, MapCodec<E> codec, Tim
     public static final EffectType<RollEffect> ROLL =
             register(CinematicsMod.id("roll"), RollEffect.CODEC, new Timing(10f, 20f, 10f, false, Easing.SMOOTH));
 
+    public static final EffectType<DialogueEffect> DIALOGUE =
+            register(CinematicsMod.id("dialogue"), DialogueEffect.CODEC, new Timing(5f, 40f, 10f, false, Easing.SMOOTH));
+
     public static <E extends Effect> EffectType<E> register(Identifier id, MapCodec<E> codec, Timing defaults) {
         EffectType<E> type = new EffectType<>(id, codec, defaults);
         if (TYPES.putIfAbsent(id, type) != null) {

@@ -14,6 +14,10 @@
 		{
 			"config": "cinematics.client.mixins.json",
 			"environment": "client"
+		},
+		{
+			"config": "cinematics.client.optional.mixins.json",
+			"environment": "client"
 		}
 	],
 	"depends": {

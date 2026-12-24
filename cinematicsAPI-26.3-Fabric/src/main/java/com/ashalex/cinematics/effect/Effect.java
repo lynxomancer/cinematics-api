@@ -8,6 +8,10 @@ public interface Effect {
 
     void move(CameraPose pose, EffectFrame frame);
 
+    default Timing defaults() {
+        return type().defaults();
+    }
+
     default boolean takesOver() {
         return false;
     }

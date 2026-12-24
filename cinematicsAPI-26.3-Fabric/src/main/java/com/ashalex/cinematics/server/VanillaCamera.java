@@ -51,6 +51,10 @@ final class VanillaCamera {
         return camera != null;
     }
 
+    Vec3 viewpoint() {
+        return camera != null ? camera.position() : player.getEyePosition();
+    }
+
     void update(List<ActiveEffect> effects) {
         float yaw = player.getYRot();
         float pitch = player.getXRot();

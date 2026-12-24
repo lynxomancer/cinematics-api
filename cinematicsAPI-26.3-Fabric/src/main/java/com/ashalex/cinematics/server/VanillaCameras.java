@@ -2,6 +2,7 @@ package com.ashalex.cinematics.server;
 
 import com.ashalex.cinematics.camera.ActiveEffect;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,6 +25,14 @@ final class VanillaCameras {
     static boolean hasTakenOver(ServerPlayer player) {
         VanillaCamera camera = CAMERAS.get(player);
         return camera != null && camera.hasTakenOver();
+    }
+
+    static Vec3 viewpoint(ServerPlayer player) {
+        VanillaCamera camera = CAMERAS.get(player);
+        if (camera != null) {
+            return camera.viewpoint();
+        }
+        return player.getEyePosition();
     }
 
     static void clear() {

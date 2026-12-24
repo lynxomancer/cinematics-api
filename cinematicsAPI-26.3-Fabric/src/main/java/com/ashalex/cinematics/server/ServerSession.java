@@ -93,13 +93,19 @@ final class ServerSession extends Session {
 
     private void watchForSneaking(int age) {
         for (Viewer viewer : List.copyOf(viewers)) {
-            if (viewer.hasMod || viewer.skipped || !VanillaCameras.hasTakenOver(viewer.player)) continue;
-            if (age % TICKS_BETWEEN_HINTS == 2) {
-                viewer.player.sendOverlayMessage(Component.literal("Hold ").append(Component.keybind("key.sneak")).append(" to skip"));
-            }
+            if (viewer.hasMod || viewer.skipped) continue;
+            if (!VanillaDialogues.isTalkingTo(viewer.player) && !VanillaCameras.hasTakenOver(viewer.player)) continue;
+            if (age % TICKS_BETWEEN_HINTS == 2) showHint(viewer);
             viewer.sneakTicks = viewer.player.getLastClientInput().shift() ? viewer.sneakTicks + 1 : 0;
             if (viewer.sneakTicks >= SNEAK_TICKS_TO_SKIP) requestSkip(viewer.player);
         }
+    }
+
+    private void showHint(Viewer viewer) {
+        Component hint = Component.literal("Hold ").append(Component.keybind("key.sneak")).append(" to skip");
+        if (!VanillaDialogues.isUsingActionBar(viewer.player)) viewer.player.sendOverlayMessage(hint);
+        else if (!viewer.hinted) viewer.player.sendSystemMessage(hint);
+        viewer.hinted = true;
     }
 
     void requestSkip(ServerPlayer player) {

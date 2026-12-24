@@ -1,5 +1,6 @@
 package com.ashalex.cinematics.client.mixin;
 
+import com.ashalex.cinematics.client.DialogueBox;
 import com.ashalex.cinematics.client.SkipControl;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,6 +19,8 @@ public abstract class HudMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void cinematics$drawOnTop(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (!isHidden()) SkipControl.draw(graphics);
+        if (isHidden()) return;
+        DialogueBox.draw(graphics);
+        SkipControl.draw(graphics);
     }
 }

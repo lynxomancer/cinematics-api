@@ -5,6 +5,8 @@ import com.ashalex.cinematics.api.CinematicHandle;
 import com.ashalex.cinematics.api.Sequence;
 import com.ashalex.cinematics.camera.ActiveEffect;
 import com.ashalex.cinematics.camera.CameraPose;
+import com.ashalex.cinematics.client.chat.ChatDialogue;
+import com.ashalex.cinematics.effect.DialogueEffect;
 import com.ashalex.cinematics.network.ControlPayload;
 import com.ashalex.cinematics.network.PlayData;
 import com.ashalex.cinematics.timeline.Scene;
@@ -72,12 +74,16 @@ public final class ClientCinematics {
             if (session.isActive()) effects.addAll(session.activeEffects(partial));
         }
         ACTIVE.removeIf(session -> !session.isActive());
+        List<DialogueEffect.Line> lines = DialogueEffect.lines(effects);
+        DialogueBox.speak(lines);
+        ChatDialogue.update(lines);
 
         for (FadingEffects fading : FADING) {
             fading.advance(ticks);
             if (!fading.isOver()) fading.collect(effects);
         }
         FADING.removeIf(FadingEffects::isOver);
+        DialogueBox.show(effects);
         ActiveEffect.applyAll(effects, pose);
     }
 
@@ -97,6 +103,8 @@ public final class ClientCinematics {
     static void clear() {
         ACTIVE.clear();
         FADING.clear();
+        DialogueBox.show(List.of());
+        ChatDialogue.update(List.of());
     }
 
     public static List<CinematicHandle> active() {

@@ -2,6 +2,7 @@ package com.ashalex.cinematics.timeline;
 
 import com.ashalex.cinematics.api.Easing;
 import com.ashalex.cinematics.data.Codecs;
+import com.ashalex.cinematics.effect.DialogueEffect;
 import com.ashalex.cinematics.effect.Effect;
 import com.ashalex.cinematics.effect.EffectType;
 import com.ashalex.cinematics.effect.Timing;
@@ -27,13 +28,14 @@ public record Clip(Effect effect, Timing timing, float start) {
 
     private static Clip read(Effect effect, Optional<Float> easeIn, Optional<Float> hold, Optional<Float> easeOut,
                              Optional<Boolean> stay, Optional<Easing> easing) {
-        Timing defaults = effect.type().defaults();
+        Timing defaults = effect.defaults();
         return new Clip(effect, new Timing(easeIn.orElse(defaults.easeIn()), hold.orElse(defaults.hold()),
                 easeOut.orElse(defaults.easeOut()), stay.orElse(defaults.stay()), easing.orElse(defaults.easing())), 0f);
     }
 
     public Clip validated() {
-        MAP_CODEC.codec().encodeStart(NbtOps.INSTANCE, this).error().ifPresent(error -> {
+        Effect checked = effect instanceof DialogueEffect dialogue ? dialogue.withoutWords() : effect;
+        MAP_CODEC.codec().encodeStart(NbtOps.INSTANCE, new Clip(checked, timing, start)).error().ifPresent(error -> {
             throw new IllegalArgumentException("Bad value in " + effect.getClass().getSimpleName() + ": " + error.message());
         });
         return this;

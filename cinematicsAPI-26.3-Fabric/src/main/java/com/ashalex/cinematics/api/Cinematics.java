@@ -2,6 +2,7 @@ package com.ashalex.cinematics.api;
 
 import com.ashalex.cinematics.CinematicsMod;
 import com.ashalex.cinematics.data.CinematicLibrary;
+import com.ashalex.cinematics.effect.DialogueEffect;
 import com.ashalex.cinematics.effect.Effect;
 import com.ashalex.cinematics.effect.FocusEffect;
 import com.ashalex.cinematics.effect.RollEffect;
@@ -10,6 +11,7 @@ import com.ashalex.cinematics.effect.ZoomEffect;
 import com.ashalex.cinematics.network.PlayPayload;
 import com.ashalex.cinematics.server.ServerCinematics;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -74,6 +76,22 @@ public final class Cinematics {
 
     public static SimpleEffectBuilder roll(float degrees) {
         return effect(new RollEffect(degrees));
+    }
+
+    public static DialogueBuilder dialogue(String text) {
+        return dialogue(Component.literal(text));
+    }
+
+    public static DialogueBuilder dialogue(Component text) {
+        return new DialogueBuilder(text, DialogueEffect.Place.SCREEN);
+    }
+
+    public static DialogueBuilder chat(String text) {
+        return chat(Component.literal(text));
+    }
+
+    public static DialogueBuilder chat(Component text) {
+        return new DialogueBuilder(text, DialogueEffect.Place.CHAT);
     }
 
     public static SimpleEffectBuilder effect(Effect effect) {

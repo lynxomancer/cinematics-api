@@ -7,7 +7,7 @@ public final class SimpleEffectBuilder extends EffectBuilder<SimpleEffectBuilder
     private final Effect effect;
 
     SimpleEffectBuilder(Effect effect) {
-        super(effect.type().defaults());
+        super(effect.defaults());
         this.effect = effect;
     }
 

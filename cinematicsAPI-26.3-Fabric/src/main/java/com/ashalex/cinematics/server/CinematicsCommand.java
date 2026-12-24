@@ -8,6 +8,7 @@ import com.ashalex.cinematics.api.Target;
 import com.ashalex.cinematics.data.CinematicLibrary;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -48,6 +49,8 @@ public final class CinematicsCommand {
                 .then(targetCommand("focus", Cinematics::focus))
                 .then(targetCommand("soft_focus", target -> Cinematics.softFocus(target, 1f)))
                 .then(targetCommand("orbit", Cinematics::orbit))
+                .then(textCommand("dialogue", Cinematics::dialogue))
+                .then(textCommand("chat", Cinematics::chat))
                 .then(controlCommand("stop", "Stopped", CinematicHandle::cancel))
                 .then(controlCommand("release", "Released", CinematicHandle::release)));
     }
@@ -74,6 +77,12 @@ public final class CinematicsCommand {
         return Commands.literal(name).then(Commands.argument("players", EntityArgument.players())
                 .then(withHold(Commands.argument(amount, range),
                         context -> effect.apply(FloatArgumentType.getFloat(context, amount)))));
+    }
+
+    private static ArgumentBuilder<CommandSourceStack, ?> textCommand(String name, Function<String, EffectBuilder<?>> effect) {
+        return Commands.literal(name).then(Commands.argument("players", EntityArgument.players())
+                .then(Commands.argument("text", StringArgumentType.greedyString()).executes(context ->
+                        play(context, effect.apply(StringArgumentType.getString(context, "text")).asSequence()))));
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> withHold(ArgumentBuilder<CommandSourceStack, ?> argument, EffectReader reader) {
